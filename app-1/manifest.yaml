@@ -56,6 +56,7 @@ metadata:
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:430774481266:certificate/f9687eee-427f-420c-9e72-7ece93e988ea
     alb.ingress.kubernetes.io/target-type: ip 
     alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/group.name: roboshop
 spec:
   ingressClassName: alb
   rules:

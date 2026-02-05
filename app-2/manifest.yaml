@@ -1,0 +1,72 @@
+apiVersion: apps/v1 
+kind: Deployment 
+metadata:
+  name: app2
+  labels:
+    component: app2
+    project: roboshop
+    env: dev
+    purpose: ingress
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      component: app2
+      project: roboshop
+      env: dev
+      purpose: ingress
+  template:
+    metadata:
+      labels:
+        component: app2
+        project: roboshop
+        env: dev
+        purpose: ingress
+    spec:
+      containers:
+        - name: app2
+          image: shanmukhatadisetti/app-2:v1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app2
+  labels: 
+    component: app2
+    project: roboshop
+    env: dev
+    purpose: ingress
+spec:
+  selector:
+    component: app2
+    project: roboshop
+    env: dev
+    purpose: ingress
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app2
+  annotations:
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:430774481266:certificate/f9687eee-427f-420c-9e72-7ece93e988ea
+    alb.ingress.kubernetes.io/target-type: ip 
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/group.name: roboshop
+spec:
+  ingressClassName: alb
+  rules:
+  - host: "app2.autonagar.in"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: app2
+            port:
+              number: 80
